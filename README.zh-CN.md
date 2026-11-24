@@ -138,13 +138,13 @@ cadmcp serve --transport http --backend solidworks
 
 ## 能力概览
 
-**163 个工具**，15 个工具集（见 [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)）：
+**170 个工具**，15 个工具集（见 [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)）：
 
 | 工具集 | 数量 | 方向 |
 |---|---|---|
-| core | 48 | 文档、草图、基础特征、查询 |
+| core | 52 | 文档、草图、基础特征、查询 |
 | features_adv | 27 | 螺纹、螺旋线、扫描、曲面、特征操作 |
-| assembly | 24 | 插入、配合、零部件操作（cam 配合已 BLOCKED） |
+| assembly | 26 | 插入、配合、零部件操作（cam 配合已 BLOCKED） |
 | drawing | 21 | 视图、注解、DrawingSpec、验证 |
 | sketch_adv | 12 | 样条、偏移/裁剪、约束、尺寸 |
 | sheetmetal | 8 | 基体法兰/折弯边/斜接、卷边、展平、DXF |
@@ -155,7 +155,7 @@ cadmcp serve --transport http --backend solidworks
 | export | 2 | STEP/STL + PDF/DXF |
 | view | 2 | 定向 / 截图 |
 | rules | 1 | 机器可校验的模型规则 |
-| verification | 1 | 模型验证检查 |
+| verification | 2 | 模型验证检查 |
 | diagnostics | 1 | 解读 `cadmcp doctor` JSON |
 
 技能（`solidworks-modeling`、`solidworks-assembly`、`solidworks-recovery`）

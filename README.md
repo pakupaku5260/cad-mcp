@@ -143,13 +143,13 @@ into the workspace and run `replay_recipe`.
 
 ## Capability overview
 
-**163 tools** across 15 toolsets (see [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)):
+**170 tools** across 15 toolsets (see [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)):
 
 | Toolset | Count | Focus |
 |---|---|---|
-| core | 48 | Documents, sketches, basic features, queries |
+| core | 52 | Documents, sketches, basic features, queries |
 | features_adv | 27 | Thread, helix, sweep, surfaces, feature ops |
-| assembly | 24 | Insert, mates, component ops (cam mate BLOCKED) |
+| assembly | 26 | Insert, mates, component ops (cam mate BLOCKED) |
 | drawing | 21 | Views, annotations, DrawingSpec, verification |
 | sketch_adv | 12 | Splines, offset/trim, constraints, dims |
 | sheetmetal | 8 | Base/flange/miter, hems, flat pattern, DXF |
@@ -160,7 +160,7 @@ into the workspace and run `replay_recipe`.
 | export | 2 | STEP/STL + PDF/DXF |
 | view | 2 | Orientations / screenshots |
 | rules | 1 | Machine-checkable model rules |
-| verification | 1 | Model verification checks |
+| verification | 2 | Model verification checks |
 | diagnostics | 1 | Interpret `cadmcp doctor` JSON |
 
 Skills (`solidworks-modeling`, `solidworks-assembly`, `solidworks-recovery`)

@@ -145,13 +145,13 @@ URL ベースのクライアント用の設定：
 
 ## 機能の概要
 
-**163 個のツール**、15 個のツールセット（[docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md) 参照）：
+**170 個のツール**、15 個のツールセット（[docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md) 参照）：
 
 | ツールセット | 数 | 重点 |
 |---|---|---|
-| core | 48 | ドキュメント、スケッチ、基本フィーチャー、照会 |
+| core | 52 | ドキュメント、スケッチ、基本フィーチャー、照会 |
 | features_adv | 27 | ねじ、ヘリックス、スイープ、サーフェス、フィーチャー操作 |
-| assembly | 24 | 挿入、メイト、コンポーネント操作（cam メイトは BLOCKED） |
+| assembly | 26 | 挿入、メイト、コンポーネント操作（cam メイトは BLOCKED） |
 | drawing | 21 | ビュー、注記、DrawingSpec、検証 |
 | sketch_adv | 12 | スプライン、オフセット／トリム、拘束、寸法 |
 | sheetmetal | 8 | ベースフランジ／ヘム／マイター、平板展開、DXF |
@@ -162,7 +162,7 @@ URL ベースのクライアント用の設定：
 | export | 2 | STEP/STL + PDF/DXF |
 | view | 2 | 視点 / スクリーンショット |
 | rules | 1 | 機械チェック可能なモデルルール |
-| verification | 1 | モデル検証チェック |
+| verification | 2 | モデル検証チェック |
 | diagnostics | 1 | `cadmcp doctor` JSON を解釈 |
 
 スキル（`solidworks-modeling`、`solidworks-assembly`、`solidworks-recovery`）は

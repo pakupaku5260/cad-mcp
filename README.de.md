@@ -149,13 +149,13 @@ in den Arbeitsbereich kopieren und `replay_recipe` ausführen.
 
 ## Funktionsübersicht
 
-**163 Werkzeuge** in 15 Toolsets (siehe [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)):
+**170 Werkzeuge** in 15 Toolsets (siehe [docs/TOOL_INVENTORY.md](docs/TOOL_INVENTORY.md)):
 
 | Toolset | Anzahl | Schwerpunkt |
 |---|---|---|
-| core | 48 | Dokumente, Skizzen, Grundfeatures, Abfragen |
+| core | 52 | Dokumente, Skizzen, Grundfeatures, Abfragen |
 | features_adv | 27 | Gewinde, Helix, Sweep, Flächen, Feature-Operationen |
-| assembly | 24 | Einfügen, Paarungen, Komponentenoperationen (Cam-Paarung BLOCKED) |
+| assembly | 26 | Einfügen, Paarungen, Komponentenoperationen (Cam-Paarung BLOCKED) |
 | drawing | 21 | Ansichten, Beschriftungen, DrawingSpec, Verifikation |
 | sketch_adv | 12 | Splines, Versatz/Trimmen, Bedingungen, Maße |
 | sheetmetal | 8 | Grundflansch/Hemmkante/Gehrung, Abwicklung, DXF |
@@ -166,7 +166,7 @@ in den Arbeitsbereich kopieren und `replay_recipe` ausführen.
 | export | 2 | STEP/STL + PDF/DXF |
 | view | 2 | Ausrichtungen / Screenshots |
 | rules | 1 | Maschinell prüfbare Modellregeln |
-| verification | 1 | Modellverifikation |
+| verification | 2 | Modellverifikation |
 | diagnostics | 1 | `cadmcp doctor`-JSON auswerten |
 
 Skills (`solidworks-modeling`, `solidworks-assembly`, `solidworks-recovery`)

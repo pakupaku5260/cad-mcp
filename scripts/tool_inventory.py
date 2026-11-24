@@ -8,8 +8,11 @@ Targets:
     docs/TOOL_INVENTORY.md                     — full per-tool table (repo)
     website/docs/_generated/toolset-matrix.md  — totals + toolset table (site snippet)
     docs/mcp-next-roadmap.md                   — <!-- inventory:card:* --> block only
+    README{,.zh-CN,.de,.ja}.md                 — totals + toolset counts (check only)
 
-Inventory is generated from registry only. Description = first line truncated; params from input_schema.properties.
+Generated targets are rewritten without --check; READMEs are hand-maintained, so their
+counts are verified but never overwritten. Inventory is generated from registry only.
+Description = first line truncated; params from input_schema.properties.
 """
 from __future__ import annotations
 
@@ -25,6 +28,13 @@ from cadmcp.toolsets.core import core_registry
 TARGET = Path("docs/TOOL_INVENTORY.md")
 SITE_TARGET = Path("website/docs/_generated/toolset-matrix.md")
 ROADMAP = Path("docs/mcp-next-roadmap.md")
+README_FILES = (
+    Path("README.md"),
+    Path("README.zh-CN.md"),
+    Path("README.de.md"),
+    Path("README.ja.md"),
+)
+README_INVENTORY_LINK = "docs/TOOL_INVENTORY.md"
 DESC_LIMIT = 100
 
 CARD_START = "<!-- inventory:card:start -->"
@@ -189,6 +199,63 @@ def _check_roadmap_card(roadmap: Path, card: str) -> bool:
     return True
 
 
+def _readme_capability_block(text: str) -> str | None:
+    """Return the README section that links to the tool inventory."""
+    idx = text.find(README_INVENTORY_LINK)
+    if idx < 0:
+        return None
+    start = text.rfind("\n## ", 0, idx)
+    start = start + 1 if start >= 0 else 0
+    end = text.find("\n## ", idx)
+    return text[start : end if end >= 0 else len(text)]
+
+
+def check_readme_counts() -> bool:
+    """Verify hand-maintained README totals and per-toolset counts against registry."""
+    expected: dict[str, int] = {}
+    for spec in core_registry().all():
+        expected[spec.toolset] = expected.get(spec.toolset, 0) + 1
+    total = sum(expected.values())
+
+    failed = False
+    for path in README_FILES:
+        if not path.exists():
+            print(f"Missing {path}", file=sys.stderr)
+            failed = True
+            continue
+        block = _readme_capability_block(path.read_text(encoding="utf-8"))
+        if block is None:
+            print(f"{path}: missing {README_INVENTORY_LINK} capability section", file=sys.stderr)
+            failed = True
+            continue
+        total_match = re.search(r"\*\*(\d+)", block)
+        rows = {
+            name: int(count)
+            for name, count in re.findall(
+                r"^\|\s*([a-z_]+)\s*\|\s*(\d+)\s*\|", block, re.MULTILINE
+            )
+            if name in expected
+        }
+        problems: list[str] = []
+        if total_match is None:
+            problems.append("missing bold tool total (e.g. **170 tools**)")
+        elif int(total_match.group(1)) != total:
+            problems.append(f"tool total {total_match.group(1)} != {total}")
+        if set(rows) != set(expected):
+            problems.append(f"toolsets {sorted(rows)} != {sorted(expected)}")
+        for name in sorted(set(rows) & set(expected)):
+            if rows[name] != expected[name]:
+                problems.append(f"{name} count {rows[name]} != {expected[name]}")
+        if problems:
+            print(f"{path}: README count drift", file=sys.stderr)
+            for problem in problems:
+                print(f"  - {problem}", file=sys.stderr)
+            failed = True
+        else:
+            print(f"{path} counts match registry")
+    return failed
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     card = render_status_card()
@@ -215,6 +282,7 @@ def main(argv: list[str]) -> int:
     # scripts/export_public.py. Public CI has no roadmap, so only check it when present.
     if ROADMAP.exists():
         failed = _check_roadmap_card(ROADMAP, card) or failed
+    failed = check_readme_counts() or failed
     if failed:
         print("Run `python scripts/tool_inventory.py` to regenerate", file=sys.stderr)
         return 1
