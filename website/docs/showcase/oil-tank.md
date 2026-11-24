@@ -14,6 +14,7 @@ export surfaces introduced in 0.4.0.
 | Mates | 21, with 0.0 mm residual shift and all 21 DOF constrained |
 | Views | 7 (iso + front / back / left / right / top / bottom) |
 | STEP export | ISO-10303-21 AP214, 15 manifold solid BREPs, ~977 KB |
+| Download | [Example model](../assets/oil-tank-sw2025.zip) (2.2 MB, SolidWorks 2025) |
 
 ## The brief
 
@@ -87,7 +88,7 @@ correct relationships between all parts.
 </details>
 
 This is the **input brief**, not a claim that every line was met; see the
-limitation and notes below.
+limitation below.
 
 ## What this case exercises
 
@@ -133,9 +134,4 @@ limitation and notes below.
 === "Bottom"
     ![Bottom view](../assets/images/oil-tank/bottom.png)
 
-## Notes
 
-The assembly and its native files were used for engineering verification and
-are not distributed here; only the rendered views are published. Example
-assets are provided as-is. SOLIDWORKS® is a registered trademark of Dassault
-Systèmes SolidWorks Corporation.

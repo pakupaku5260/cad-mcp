@@ -77,8 +77,7 @@ extra:
   generator: false
 
 copyright: >
-  MIT License · Independent project, not affiliated with Dassault Systèmes ·
-  SOLIDWORKS® is a registered trademark of Dassault Systèmes SolidWorks Corporation.
+  MIT License
 
 nav:
   - Start:
